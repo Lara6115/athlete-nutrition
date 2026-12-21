@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATHLETE NUTRITION</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:#f5f5f5;font-family:Arial,sans-serif;padding-bottom:85px}
+header{padding:27px 20px 15px;border-bottom:1px solid #292929}
+.logo{font-size:23px;font-weight:900;letter-spacing:3px}
+.sub{color:#999;font-size:11px;letter-spacing:3px;margin-top:6px}
+main{padding:20px;max-width:650px;margin:auto}
+h2{font-size:22px;margin:12px 0}
+h3{font-size:15px;color:#ddd}
+.muted{color:#999;font-size:12px}
+.card{background:#1b1b1b;border:1px solid #303030;border-radius:15px;padding:17px;margin:14px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:#222;border-radius:12px;padding:13px 7px;text-align:center}
+.stat b{font-size:19px;display:block;margin-bottom:5px}
+.stat span{font-size:10px;color:#aaa}
+.progress{height:7px;background:#383838;border-radius:10px;margin:10px 0}
+.progress div{height:100%;background:#c7c7c7;border-radius:10px;width:0%}
+button{background:#e8e8e8;color:#111;border:0;border-radius:9px;padding:12px 15px;font-weight:bold;cursor:pointer}
+button.secondary{background:#333;color:white}
+input,select{width:100%;background:#262626;color:white;border:1px solid #444;border-radius:9px;padding:12px;margin:6px 0 12px;font-size:14px}
+label{font-size:12px;color:#aaa}
+.meal{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;padding:12px 0;gap:8px}
+.meal small{color:#999}
+nav{position:fixed;bottom:0;left:0;right:0;background:#191919;border-top:1px solid #333;display:flex;justify-content:space-around;padding:12px 2px;z-index:5}
+nav button{background:transparent;color:#aaa;padding:8px 4px;font-size:10px}
+nav button.active{color:white}
+.page{display:none}
+.page.active{display:block}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">ATHLETE NUTRITION</div>
+<div class="sub">TRAIN • EAT • GROW</div>
+</header>
+
+<main>
+
+<section id="home" class="page active">
+<p class="muted">YOUR DAILY PERFORMANCE</p>
+<h2>Fuel your body.</h2>
+<p class="muted" id="today"></p>
+
+<div class="card">
+<h3>DAILY CALORIES</h3>
+<div class="stats">
+<div class="stat"><b id="calories">0</b><span>CONSUMED</span></div>
+<div class="stat"><b id="goal">2200</b><span>DAILY GOAL</span></div>
+<div class="stat"><b id="remaining">2200</b><span>REMAINING</span></div>
+</div>
+<div class="progress"><div id="calbar"></div></div>
+</div>
+
+<div class="card">
+<h3>MACRONUTRIENTS</h3>
+<p>Protein <b id="protein">0</b> / <span id="pgoal">130</span> g</p>
+<div class="progress"><div id="pbar"></div></div>
+<p>Carbs <b id="carbs">0</b> / <span id="cgoal">250</span> g</p>
+<div class="progress"><div id="cbar"></div></div>
+<p>Fat <b id="fat">0</b> / <span id="fgoal">70</span> g</p>
+<div class="progress"><div id="fbar"></div></div>
+</div>
+
+<div class="card">
+<h3>YOUR DAILY MEALS</h3>
+<div id="mealList"></div>
+<button onclick="showPage('add')">+ ADD FOOD</button>
+</div>
+
+<div class="card">
+<h3>YOUR GOALS</h3>
+<p class="muted">Build muscle • Strong legs • Strong glutes • Athletic performance</p>
+<button class="secondary" onclick="showPage('settings')">EDIT GOALS</button>
+</div>
+</section>
+
+<section id="add" class="page">
+<h2>Add food</h2>
+<p class="muted">Enter your meal and nutritional values.</p>
+<div class="card">
+<label>FOOD NAME</label>
+<input id="foodName" placeholder="Chicken breast">
+<label>MEAL</label>
+<select id="mealType">
+<option>Breakfast</option>
+<option>Lunch</option>
+<option>Snack</option>
+<option>Dinner</option>
+</select>
+<label>CALORIES (kcal)</label>
+<input id="foodCal" type="number" placeholder="165">
+<label>PROTEIN (g)</label>
+<input id="foodP" type="number" placeholder="31">
+<label>CARBS (g)</label>
+<input id="foodC" type="number" placeholder="0">
+<label>FAT (g)</label>
+<input id="foodF" type="number" placeholder="4">
+<button onclick="addFood()">SAVE FOOD</button>
+</div>
+</section>
+
+<section id="recipes" class="page">
+<h2>Recipes</h2>
+<p class="muted">HIGH PROTEIN MEALS</p>
+<div class="card">
+<h3>Chicken & rice bowl</h3>
+<p class="muted">Chicken, rice, vegetables and olive oil.</p>
+<b>550 kcal • 45 g protein</b>
+</div>
+<div class="card">
+<h3>Egg breakfast</h3>
+<p class="muted">3 eggs, 2 slices of toast.</p>
+<b>420 kcal • 25 g protein</b>
+</div>
+<div class="card">
+<h3>Turkey pasta</h3>
+<p class="muted">Turkey mince, pasta and tomato sauce.</p>
+<b>600 kcal • 42 g protein</b>
+</div>
+<div class="card">
+<h3>Greek yogurt bowl</h3>
+<p class="muted">Greek yogurt, berries and oats.</p>
+<b>300 kcal • 25 g protein</b>
+</div>
+</section>
+
+<section id="shopping" class="page">
+<h2>Shopping list</h2>
+<p class="muted">YOUR WEEKLY GROCERIES</p>
+<div class="card">
+<input id="shopInput" placeholder="Add grocery item">
+<button onclick="addShop()">ADD ITEM</button>
+<div id="shopList"></div>
+</div>
+<div class="card">
+<h3>PRICE COMPARISON</h3>
+<p class="muted">Enter prices from your local supermarkets to compare your shopping costs.</p>
+<div id="prices"></div>
+<input id="priceName" placeholder="Product name">
+<input id="priceLidl" type="number" placeholder="Lidl price (€)">
+<input id="priceHofer" type="number" placeholder="Hofer price (€)">
+<button onclick="comparePrice()">COMPARE PRICES</button>
+</div>
+</section>
+
+<section id="settings" class="page">
+<h2>Your nutrition goals</h2>
+<div class="card">
+<label>DAILY CALORIES</label>
+<input id="gCal" type="number" value="2200">
+<label>PROTEIN (g)</label>
+<input id="gP" type="number" value="130">
+<label>CARBS (g)</label>
+<input id="gC" type="number" value="250">
+<label>FAT (g)</label>
+<input id="gF" type="number" value="70">
+<button onclick="saveGoals()">SAVE GOALS</button>
+</div>
+<div class="card">
+<h3>ABOUT ATHLETE NUTRITION</h3>
+<p class="muted">Your personal nutrition and performance tracker.</p>
+</div>
+</section>
+
+</main>
+
+<nav>
+<button class="active" onclick="showPage('home',this)">⌂<br>HOME</button>
+<button onclick="showPage('add',this)">＋<br>ADD FOOD</button>
+<button onclick="showPage('recipes',this)">♧<br>RECIPES</button>
+<button onclick="showPage('shopping',this)">▤<br>SHOPPING</button>
+<button onclick="showPage('settings',this)">⚙<br>PROFILE</button>
+</nav>
+
+<script>
+let foods=JSON.parse(localStorage.getItem('foods')||'[]');
+let groceries=JSON.parse(localStorage.getItem('groceries')||'[]');
+let goals=JSON.parse(localStorage.getItem('goals')||'{"cal":2200,"p":130,"c":250,"f":70}');
+
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');
+if(id==='home')render();
+}
+
+function addFood(){
+let name=document.getElementById('foodName').value.trim();
+let cal=Number(document.getElementById('foodCal').value);
+let p=Number(document.getElementById('foodP').value);
+let c=Number(document.getElementById('foodC').value);
+let f=Number(document.getElementById('foodF').value);
+if(!name||!document.getElementById('foodCal').value)return alert('Enter food name and calories.');
+foods.push({name,meal:document.getElementById('mealType').value,cal,p,c,f});
+localStorage.setItem('foods',JSON.stringify(foods));
+['foodName','foodCal','foodP','foodC','foodF'].forEach(id=>document.getElementById(id).value='');
+render();
+showPage('home');
+}
+
+function render(){
+let total={cal:0,p:0,c:0,f:0};
+foods.forEach(x=>{total.cal+=x.cal;total.p+=x.p;total.c+=x.c;total.f+=x.f});
+document.getElementById('calories').textContent=total.cal;
+document.getElementById('remaining').textContent=Math.max(0,goals.cal-total.cal);
+document.getElementById('goal').textContent=goals.cal;
+document.getElementById('protein').textContent=total.p;
+document.getElementById('carbs').textContent=total.c;
+document.getElementById('fat').textContent=total.f;
+document.getElementById('pgoal').textContent=goals.p;
+document.getElementById('cgoal').textContent=goals.c;
+document.getElementById('fgoal').textContent=goals.f;
+[['calbar',total.cal,goals.cal],['pbar',total.p,goals.p],['cbar',total.c,goals.c],['fbar',total.f,goals.f]].forEach(([id,a,b])=>document.getElementById(id).style.width=Math.min(100,a/b*100)+'%');
+document.getElementById('mealList').innerHTML=foods.length?foods.map((x,i)=>`<div class="meal"><div><b>${x.name}</b><br><small>${x.meal} • ${x.p}g protein</small></div><div>${x.cal} kcal <button class="secondary" onclick="removeFood(${i})">×</button></div></div>`).join(''):'<p class="muted">No meals added yet.</p>';
+}
+
+function removeFood(i){
+foods.splice(i,1);
+localStorage.setItem('foods',JSON.stringify(foods));
+render();
+}
+
+function saveGoals(){
+goals={cal:+gCal.value,p:+gP.value,c:+gC.value,f:+gF.value};
+if(Object.values(goals).some(x=>!Number.isFinite(x)||x<=0))return alert('Enter valid goals.');
+localStorage.setItem('goals',JSON.stringify(goals));
+render();
+alert('Goals saved!');
+}
+
+function addShop(){
+let v=shopInput.value.trim();
+if(!v)return;
+groceries.push(v);
+localStorage.setItem('groceries',JSON.stringify(groceries));
+shopInput.value='';
+renderShop();
+}
+function renderShop(){
+shopList.innerHTML=groceries.map((x,i)=>`<div class="meal"><span>${x}</span><button class="secondary" onclick="groceries.splice(${i},1);localStorage.setItem('groceries',JSON.stringify(groceries));renderShop()">✓</button></div>`).join('');
+}
+function comparePrice(){
+let n=priceName.value.trim(),l=Number(priceLidl.value),h=Number(priceHofer.value);
+if(!n||priceLidl.value===''||priceHofer.value==='')return alert('Enter both prices.');
+prices.innerHTML+=`<div class="meal"><span>${n}</span><b>${l<=h?'Lidl':'Hofer'} cheaper</b><small>${l.toFixed(2)} € / ${h.toFixed(2)} €</small></div>`;
+}
+document.getElementById('today').textContent=new Date().toLocaleDateString('sl-SI',{weekday:'long',day:'numeric',month:'long'});
+gCal.value=goals.cal;gP.value=goals.p;gC.value=goals.c;gF.value=goals.f;
+render();renderShop();
+</script>
+</body>
+</html>
